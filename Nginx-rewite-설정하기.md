@@ -34,7 +34,7 @@ xe_rewrite.conf 파일의 편집기에서 아래의 내용을 붙여넣습니다
 
 ```plain
 # reserve XE Layout Template Source File (*.html)
-rewrite ^/(common|layouts|m.layouts)/(.+)/(.+).html$ /index.php last;
+rewrite ^/(layouts|m.layouts)/(.+)/(.+).html$ /index.php last;
 
 # conf, query, schema
 rewrite ^/(modules|addons|widgets)/(.+)/(conf|queries|schemas)/(.+).xml$ /index.php last;
