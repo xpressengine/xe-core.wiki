@@ -1,11 +1,11 @@
 > 이 페이지에서는 Nginx에 XE를 설치할 경우, rewrite 설정 방법에 대하여 설명합니다.
 
-###개요
+### 개요
 XE에서는 짧은주소의 사용을 위하여 rewrite rule을 사용하고 있습니다.
 웹서버로 apache를 사용할 경우, apache의 rewrite_mod와 .htaccess 파일을 사용하여 rewrite를 구동시킵니다.
 하지만 웹서버가 Nginx일 경우에는, rewrite를 위하여 별도의 설정이 필요합니다.
 
-###설정 방법
+### 설정 방법
 
 설정방법은 크게 두가지 과정을 거칩니다.
 
@@ -13,7 +13,7 @@ XE에서는 짧은주소의 사용을 위하여 rewrite rule을 사용하고 있
 2. nginx의 설정파일인 nginx.conf 파일에 새로 작성한 xe_rewrite.conf 파일을 include하기
 
 
-####xe_rewrite.conf 작성하기
+#### xe_rewrite.conf 작성하기
 
 nginx의 conf 디렉토리로 이동합니다.<br>
 (NGINX_DIR은 실제 자신의 서버에 nginx가 설치된 디렉토리 경로로 치환해야 합니다.)
@@ -77,7 +77,7 @@ rewrite ^/([a-zA-Z0-9_]+)/entry/(.+)$ /index.php?mid=$1&entry=$2 last;
 rewrite ^/([a-zA-Z0-9_]+)/([a-zA-Z0-9_]+)/entry/(.+)$ /index.php?vid=$1&mid=$2&entry=$3 last;
 ```
 
-####nginx.conf 수정하기
+#### nginx.conf 수정하기
 (가상서버 기능을 사용하는 경우에는 가상서버 설정파일을 수정해야 합니다.)
 
 nginx.conf 파일을 편집기로 엽니다.
@@ -115,7 +115,7 @@ http {
 위의 코드에서 봐야할 설정은 `include xe-rewrite.conf`입니다. xe 사이트에 대해 설정되어 있는 server 항목 안에 `include xe-rewrite.conf;` 코드가 위치하면 됩니다.
 
 
-####nginx 재시작
+#### nginx 재시작
 
 nginx를 재시작합니다.
 
